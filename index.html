@@ -1,61 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="bootstrap/bootstrap-5.3.3-dist/css/bootstrap.min.css">
+    <title>Calculatrice</title>
+    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
-    
-    <title>Document</title>
 </head>
 <body>
-    
-    <div class=" wrapper container-lg d-flex flex-column">
-        <legend class="text-center">Calculatrice</legend>
-        <div class="container d-flex container-head justify-content-center align-content-center bg-secondary mb-2 float-start">
-            <input type="display" readonly id="display">
-        </div>
-        <div class="container d-flex flex-row  mb-2 gap-4">
-            <button class="btn text-white number-button" onclick="Appendtodisplay('7')">7</button>
-            <button class="btn text-white number-button" onclick="Appendtodisplay('8')">8</button>
-            <button class="btn text-white number-button" onclick="Appendtodisplay('9')">9</button>
-            <button class="btn text-white number-button" onclick="Appendtodisplay('+')">+</button>
-        </div>
-
-        <div class="container d-flex flex-row  mb-2 gap-4">
-            <button class="btn text-white number-button" onclick="Appendtodisplay('4')">4</button>
-            <button class="btn text-white number-button" onclick="Appendtodisplay('5')">5</button>
-            <button class="btn text-white number-button" onclick="Appendtodisplay('6')">6</button>
-            <button class="btn text-white operator-button" onclick="Appendtodisplay('-')">-</button>
-        </div>
-
-        <div class="container d-flex flex-row  mb-2 gap-4">
-            <button class="btn text-white number-button" onclick="Appendtodisplay('1')">1</button>
-            <button class="btn text-white number-button" onclick="Appendtodisplay('2')">2</button>
-            <button class="btn text-white number-button" onclick="Appendtodisplay('3')">3</button>
-            <button class="btn text-white operator-button" onclick="Appendtodisplay('x')">x</button>
-        </div>
-
-        <div class="container d-flex flex-r mb-2 gap-4">
-            <button class="btn text-white number-button" onclick="Appendtodisplay('0')">0</button>
-            <button class="btn text-white operator-button" onclick="Appendtodisplay('.')">.</button>
-            <button class="btn text-white operator-button operator-button-ac" onclick="ClearDisplay('AC')">AC</button>
-            <button class="btn text-white operator-button" onclick="Appendtodisplay('%')">%</button>
-        </div>
-
-        <button class="btn text-white operator-button-equal" onclick="Calculate('=')">=</button>
+    <main class="wrapper">
+        <h1 class="title">Calculatrice</h1>
         
+        <div class="screen-container">
+            <div id="history" class="history-display" aria-live="polite"></div>
+            <input type="text" readonly id="display" class="main-display" value="0" aria-label="Écran de calcul">
+        </div>
 
-        
-        
-    </div>
+        <div class="keypad">
+            <!-- Row 1: Fonctionnalités et Division -->
+            <button type="button" class="btn text-white operator-button operator-button-ac" data-action="clear" aria-label="Tout effacer">AC</button>
+            <button type="button" class="btn text-white operator-button operator-button-del" data-action="delete" aria-label="Effacer le dernier caractère">DEL</button>
+            <button type="button" class="btn text-white operator-button" data-action="percent" aria-label="Pourcentage">%</button>
+            <button type="button" class="btn text-white operator-button" data-action="operator" data-value="÷" aria-label="Diviser">÷</button>
 
+            <!-- Row 2: 7, 8, 9, Multiplication -->
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="7">7</button>
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="8">8</button>
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="9">9</button>
+            <button type="button" class="btn text-white operator-button" data-action="operator" data-value="×" aria-label="Multiplier">×</button>
 
+            <!-- Row 3: 4, 5, 6, Soustraction -->
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="4">4</button>
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="5">5</button>
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="6">6</button>
+            <button type="button" class="btn text-white operator-button" data-action="operator" data-value="-" aria-label="Soustraire">-</button>
 
-   
-    
+            <!-- Row 4: 1, 2, 3, Addition -->
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="1">1</button>
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="2">2</button>
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="3">3</button>
+            <button type="button" class="btn text-white operator-button" data-action="operator" data-value="+" aria-label="Additionner">+</button>
 
+            <!-- Row 5: 0, Décimale, Égal -->
+            <button type="button" class="btn text-white number-button" data-action="number" data-value="0">0</button>
+            <button type="button" class="btn text-white number-button" data-action="decimal" data-value=".">.</button>
+            <button type="button" class="btn text-white operator-button-equal" data-action="calculate" aria-label="Calculer">=</button>
+        </div>
+    </main>
+
+    <script src="calculator.js"></script>
 </body>
-<script src="/calculator.js"></script>
 </html>

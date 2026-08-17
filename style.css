@@ -1,53 +1,109 @@
 * {
-    /* outline: 1px solid red; */
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 body {
-
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     width: 100%;
-    
+    background-color: #eceff1;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 }
 
 .wrapper {
-    margin: 10px 10px;
-    padding: 5px 5px;
+    margin: 15px;
+    padding: 20px;
     border: 3px solid black;
-    background-color:  hsl(0, 0%, 70%);
-    height: 500px;
-    width: 400px;
+    border-radius: 16px;
+    background-color: hsl(0, 0%, 70%);
+    width: 360px;
+    max-width: 95vw;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     display: flex;
-    justify-content: space-evenly;
-
-
+    flex-direction: column;
 }
 
-.container {
-    height: 50px;
-    
-    justify-content: space-between;
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 14px;
 }
 
-.container-head {
+.screen-container {
     width: 100%;
     background-color: antiquewhite;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+    min-height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-#display {
+.history-display {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #666;
+    text-align: right;
+    min-height: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.main-display {
     width: 100%;
+    border: none;
+    background: transparent;
+    text-align: right;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #111;
+    outline: none;
+    padding: 0;
+}
+
+.main-display:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    justify-items: center;
+    align-items: center;
 }
 
 .btn {
-    width: 50px;
-    height: 50px;
-    
-    
+    width: 60px;
+    height: 60px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    transition: all 0.12s ease-in-out;
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn:active,
+.btn.active-key {
+    transform: scale(0.93);
+    filter: brightness(1.2);
 }
 
 .number-button {
@@ -55,39 +111,48 @@ body {
     border-radius: 50%;
 }
 
+.number-button:hover {
+    border: 3px solid white;
+    background-color: hsl(0, 0%, 40%);
+}
+
 .operator-button {
     background-color: blue;
     border-radius: 50%;
+}
+
+.operator-button:hover {
+    border: 3px solid white;
+    background-color: #0000cc;
 }
 
 .operator-button-ac {
     background-color: red;
 }
 
+.operator-button-ac:hover {
+    background-color: #cc0000;
+    border: 3px solid white;
+}
+
+.operator-button-del {
+    background-color: #e65100;
+}
+
+.operator-button-del:hover {
+    background-color: #ff6d00;
+    border: 3px solid white;
+}
 
 .operator-button-equal {
     width: 100%;
+    height: 60px;
+    grid-column: span 2;
     background-color: grey;
-}
-
-.number-button:hover {
-    border: 3px solid white;
-    background-color: hsl(0, 0%, 40%);
-}
-
-.operator-button:hover {
-    border: 3px solid white;
-    background-color: blue;
-}
-
-.operator-button-ac:hover {
-    background-color: red;
-    border: 4px solid white;
+    border-radius: 30px;
 }
 
 .operator-button-equal:hover {
-    width: 100%;
-    background-color: grey;
+    background-color: #5a6268;
     border: 3px solid white;
 }
-
